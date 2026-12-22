@@ -10,7 +10,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { flutter-version: 3.32.8 }
       - run: mkdir -p lib && cp "main (1).dart" lib/main.dart && cp "pubspec (1).yaml" pubspec.yaml
-      - run: sed -i 's/initialValue: cat,/value: cat,/' lib/main.dart
+      - name: Dropdown fix
+        run: |
+          sed -i 's/initialValue: cat,/value: cat,/' lib/main.dart
       - run: flutter create --platforms=android --project-name khula_store .
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
       - run: sed -i 's|ndkVersion = flutter.ndkVersion|ndkVersion = "27.0.12077973"|' android/app/build.gradle.kts
