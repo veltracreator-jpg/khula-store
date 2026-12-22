@@ -9,9 +9,19 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: subosito/flutter-action@v2
         with: { flutter-version: 3.32.8 }
-      - run: mkdir -p lib && cp main.dart lib/main.dart
+      - run: mkdir -p lib && cp "main (1).dart" lib/main.dart && cp "pubspec (1).yaml" pubspec.yaml
       - run: flutter create --platforms=android --project-name khula_store .
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
-      - run: flutter build apk --release
+      - name: Signing key lagao
+        run: |
+          if [ -f khula.jks ]; then
+            {
+              echo "android.injected.signing.store.file=$GITHUB_WORKSPACE/khula.jks"
+              echo "android.injected.signing.store.password=2dqmqM4YARw0pkpI"
+              echo "android.injected.signing.key.alias=khula"
+              echo "android.injected.signing.key.password=2dqmqM4YARw0pkpI"
+            } >> android/gradle.properties
+          fi
+      - run: flutter build apk --release --build-number=${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with: { name: khula-store, path: build/app/outputs/flutter-apk/app-release.apk }
