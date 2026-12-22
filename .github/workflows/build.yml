@@ -10,7 +10,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { flutter-version: 3.24.5 }
       - run: mkdir -p lib && cp main.dart lib/main.dart
-      - run: flutter create --platforms=android .
+      - run: flutter create --platforms=android --project-name khula_store .
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
